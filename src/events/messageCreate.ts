@@ -1,12 +1,13 @@
-import { Client, Events, Message } from "discord.js";
-import { nsfwFilter } from "./handlers/nsfwFilter";
+import { Events, Message } from 'discord.js';
+import { PyeClient, client } from '..';
+import { nsfwFilter } from '../modules/bot/functions/nsfwFilter';
 
-module.exports = {
+export default {
   name: Events.MessageCreate,
   once: false,
-  async execute(message: Message, client: Client) {
+  async execute(pyeClient: PyeClient, message: Message) {
     if (message.author.bot) return;
 
-    await nsfwFilter(message, client)
+    await nsfwFilter(message, client);
   },
 };

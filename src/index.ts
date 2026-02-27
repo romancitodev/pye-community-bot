@@ -1,21 +1,49 @@
-import { Client, Partials, GatewayIntentBits } from 'discord.js'
-import config from './config'
-import { loadSlashCommands } from './slash-commands-loader'
-import { loadEvents } from './events-loader'
+import { Client, Collection, GatewayIntentBits, Partials } from 'discord.js';
+import config from './config';
+import {
+  SlashCommand,
+  loadEvents,
+  loadSlashCommands,
+  registerSlashCommands,
+} from './modules/bot/handlers';
+import { reportError } from './modules/helpers/reporting';
 
-export const client = new Client({
-  intents: [GatewayIntentBits.Guilds, GatewayIntentBits.GuildMessages, GatewayIntentBits.DirectMessages, GatewayIntentBits.MessageContent],
-  partials: [Partials.Message, Partials.Channel],
-})
+export const client = {
+  config,
+  handlers: {
+    loadEvents,
+    loadSlashCommands,
+    registerSlashCommands,
+  },
+  commands: new Collection<string, SlashCommand>(),
+  cooldowns: new Collection<string, Collection<string, number>>(),
+  discordClient: new Client({
+    intents: [
+      GatewayIntentBits.Guilds,
+      GatewayIntentBits.GuildMessages,
+      GatewayIntentBits.DirectMessages,
+      GatewayIntentBits.MessageContent,
+    ],
+    partials: [Partials.Message, Partials.Channel],
+    allowedMentions: { parse: ['roles', 'users'] },
+  }),
+};
 
-const slashCommands = loadSlashCommands()
-client.on('interactionCreate', async (interaction) => {
-  if (!interaction.isChatInputCommand()) return
-  const { commandName } = interaction
-  const slashCommand = slashCommands.get(commandName)
-  slashCommand?.execute(interaction, client)
-})
+export type PyeClient = typeof client;
 
-loadEvents(client)
+client.handlers.loadEvents(client).catch(console.error);
+client.handlers.loadSlashCommands(client).then(() => {
+  client.handlers
+    .registerSlashCommands(client.commands.map(x => x))
+    .catch(console.error);
+}).catch(console.error);
 
-client.login(config.DISCORD_TOKEN)
+client.discordClient.login(config.bot.DISCORD_TOKEN).catch(console.error);
+
+process.on("uncaughtException", async (error: Error) => {
+  await reportError({ client, error, typeLabel: "Uncaught Exception Error" });
+});
+
+process.on("unhandledRejection", async (error: Error) => {
+  await reportError({ client, error, typeLabel: "Unhandled Rejection Error" });
+});

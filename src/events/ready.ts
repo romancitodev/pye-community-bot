@@ -1,10 +1,16 @@
-// const { Events } = require('discord.js');
-import {Events} from 'discord.js'
+import { Events } from 'discord.js';
+import { PyeClient, client } from '..';
 
-module.exports = {
-	name: Events.ClientReady,
-	once: true,
-	execute(client: any) {
-		console.log(`Ready! Logged in as ${client.user.tag}`);
-	},
+export default {
+  name: Events.ClientReady,
+  once: true,
+  execute(pyeClient: PyeClient) {
+    console.log(
+      `Ready! Logged in as ${
+        client.discordClient.user?.displayName ??
+        client.discordClient.user?.username ??
+        'Unknown'
+      }`
+    );
+  },
 };

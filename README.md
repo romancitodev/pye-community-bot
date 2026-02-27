@@ -1,34 +1,44 @@
-# PyE Community
-PyE Community is a bot for discord.gg/programacion which has the milestone to build between all members a bot that helps with user needs in order to enjoy a better experience on the server.
+# PyE Community Bot
 
-## Run the bot
+[![Discord](https://img.shields.io/discord/768278151435386900?color=7289da&label=Join%20Us%20on%20Discord&logo=discord&logoColor=white)](https://discord.gg/programacion)
+[![GitHub](https://img.shields.io/github/license/pye-community/pye-community-bot)](https://github.com/pye-community/pye-community-bot)
 
-1. Install dependencies:
+Discord bot for the PyE community server: <https://discord.gg/programacion>.
 
-```bash
-npm run install
-```
-
-2. Create a `.env` file in the root directory:
-
-```env
-DISCORD_TOKEN=
-CLIENT_ID=
-GUILD_ID=
-COHERE_AI_API_KEY= # optional
-REPORT_CHANNEL= # optional
-```
-
-3. Start the bot:
+## Quickstart
 
 ```bash
-npm run start
+pnpm install
+cp .env.example .env
+pnpm start
 ```
 
-## Contributing
+## Environment variables
 
-We welcome contributions from the community. If you have any ideas or improvements, please open an issue to discuss them before submitting a pull request.
+Required:
+- `DISCORD_TOKEN`
+- `CLIENT_ID`
+- `GUILD_ID`
+
+Optional:
+- `COHERE_AI_API_KEY`
+- `HF_SECRET`
+
+See `.env.example` for template values.
+
+## Development commands
+
+- `pnpm dev` — start in watch mode
+- `pnpm lint` — run ESLint
+- `pnpm typecheck` — run TypeScript checks
+- `pnpm build` — compile to `build/`
+- `pnpm start` — run full quality gate + build + bot startup
+
+## Project standards
+
+- Contribution workflow: [CONTRIBUTING.md](./CONTRIBUTING.md)
+- Portfolio roadmap and planned refactors: [ROADMAP.md](./ROADMAP.md)
 
 ## License
 
-This project is licensed under the [MIT License](https://choosealicense.com/licenses/mit/). Feel free to use and modify it according to your needs.
+Licensed under the [MIT License](https://choosealicense.com/licenses/mit/).
